@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Website title -->
+    <title>Patient Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom styles for the active category button */
+        .category-btn.active {
+            font-weight: 600;
+        }
+        .category-btn:hover {
+            transform: scale(1.05);
+            background-color: #f0f4f7;
+        }
+        /* Adding transition for a smooth effect */
+        .category-btn {
+            transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out;
+        }
+        .dark .category-btn:hover {
+            background-color: #1a202c;
+        }
+        .dark .category-btn.active {
+            background-color: #1e40af;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #87CEEB, #007BFF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-[#F8F9FA] dark:bg-gray-900 font-sans antialiased text-[#343A40] dark:text-gray-200">
+    <div class="flex h-screen">
+        <!-- Sidebar/Left Panel -->
+        <div class="w-64 bg-[#F8F9FA] dark:bg-gray-900 p-6 shadow-lg">
+            <div class="flex items-center space-x-4 mb-8">
+                <div class="h-10 w-10 rounded-full bg-[#007BFF] text-white flex items-center justify-center font-bold text-xl">RS</div>
+                <h1 class="text-xl font-bold text-[#343A40] dark:text-gray-200">Rohan Sharma</h1>
+            </div>
+            <nav class="space-y-2">
+                <!-- Each button now has a data-target attribute and unique color class -->
+                <button id="dashboardBtn" data-target="dashboardContent" class="category-btn w-full text-left flex items-center p-3 rounded-lg text-lg font-medium transition-all duration-200 border-2 border-transparent hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#007BFF] text-blue-600 dark:text-blue-400">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m0 0l-7 7m7-7v10a1 1 0 01-1 1h-3"></path>
+                    </svg>
+                    Dashboard
+                </button>
+                <button id="profileButton" data-target="profileContent" class="category-btn w-full text-left flex items-center p-3 rounded-lg text-lg font-medium transition-all duration-200 border-2 border-transparent hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#007BFF] text-indigo-600 dark:text-indigo-400">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                    My Profile
+                </button>
+                <button id="doctorsBtn" data-target="doctorsContent" class="category-btn w-full text-left flex items-center p-3 rounded-lg text-lg font-medium transition-all duration-200 border-2 border-transparent hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#007BFF] text-purple-600 dark:text-purple-400">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-2a6 6 0 0112 0v2zm0 0h6v-2a6 6 0 00-9-5.197M13 7a4 4 0 014-4"></path>
+                    </svg>
+                    My Doctors
+                </button>
+                <button id="appointmentsBtn" data-target="appointmentsContent" class="category-btn w-full text-left flex items-center p-3 rounded-lg text-lg font-medium transition-all duration-200 border-2 border-transparent hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#007BFF] text-rose-600 dark:text-rose-400">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h.01M15 12h.01M12 16h.01M9 16h.01M9 21h6a2 2 0 002-2V7a2 2 0 00-2-2H9a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    Appointments
+                </button>
+                <button id="healthSummaryBtn" data-target="healthSummaryContent" class="category-btn w-full text-left flex items-center p-3 rounded-lg text-lg font-medium transition-all duration-200 border-2 border-transparent hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#007BFF] text-fuchsia-600 dark:text-fuchsia-400">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    Health Summary
+                </button>
+                <button id="medicationsBtn" data-target="medicationsContent" class="category-btn w-full text-left flex items-center p-3 rounded-lg text-lg font-medium transition-all duration-200 border-2 border-transparent hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#007BFF] text-pink-600 dark:text-pink-400">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9h2m-2 4h2"></path>
+                    </svg>
+                    Medications
+                </button>
+                <button id="vitalsBtn" data-target="vitalsContent" class="category-btn w-full text-left flex items-center p-3 rounded-lg text-lg font-medium transition-all duration-200 border-2 border-transparent hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#007BFF] text-orange-600 dark:text-orange-400">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    Vitals & Tracking
+                </button>
+                <button id="testResultsBtn" data-target="testResultsContent" class="category-btn w-full text-left flex items-center p-3 rounded-lg text-lg font-medium transition-all duration-200 border-2 border-transparent hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#007BFF] text-teal-600 dark:text-teal-400">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m-6 4h6m-6 4h6m-6 4h6m-6 4h6m-6 4h6m-6 4h6m-6 4h6m-6 4h6m-6 4h6m-6 4h6m-6 4h6M9 4.354a4 4 0 100 5.292M15 21H3v-2a6 6 0 0112 0v2zm0 0h6v-2a6 6 0 00-9-5.197M13 7a4 4 0 014-4"></path>
+                    </svg>
+                    Test Results
+                </button>
+                <button id="messagesBtn" data-target="messagesContent" class="category-btn w-full text-left flex items-center p-3 rounded-lg text-lg font-medium transition-all duration-200 border-2 border-transparent hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#007BFF] text-cyan-600 dark:text-cyan-400">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.89 9.89 0 01-4.991-1.336L2 21l1.336-2.664A9.89 9.89 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                    </svg>
+                    Messages
+                </button>
+                <button id="billingBtn" data-target="billingContent" class="category-btn w-full text-left flex items-center p-3 rounded-lg text-lg font-medium transition-all duration-200 border-2 border-transparent hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#007BFF] text-green-600 dark:text-green-400">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    Billing
+                </button>
+                <button id="emergencyBtn" data-target="emergencyContent" class="category-btn w-full text-left flex items-center p-3 rounded-lg text-lg font-medium transition-all duration-200 border-2 border-transparent hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#007BFF] text-red-600 dark:text-red-400">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                    Emergency
+                </button>
+            </nav>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 p-8 overflow-y-auto">
+            <header class="flex justify-between items-center mb-4">
+                <h2 class="text-3xl font-bold text-[#343A40] dark:text-gray-200">Welcome back Rohan Sharma!</h2>
+                <!-- Dark Mode Toggle -->
+                <button id="theme-toggle" class="p-2 rounded-full text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#007BFF]">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+            </header>
+            <!-- New text section -->
+            <p class="text-gray-700 dark:text-gray-300 mb-6">Here's your health overview for today. You have <span class="font-semibold text-blue-600 dark:text-blue-400">3</span> upcoming appointment tomorrow and <span class="font-semibold text-blue-600 dark:text-blue-400">7</span> medications due for refill this week.</p>
+
+            <!-- Dashboard Content -->
+            <div id="dashboardContent" class="category-content">
+                <div class="flex flex-wrap gap-6 justify-center mb-10">
+                    <div class="p-6 rounded-xl shadow-md text-center w-48 h-48 bg-[#87CEEB] dark:bg-sky-700 text-[#343A40] dark:text-gray-200 flex flex-col justify-center items-center">
+                        <p class="text-3xl font-extrabold">3</p>
+                        <h3 class="text-lg font-semibold mt-2">Upcoming Appointments</h3>
+                    </div>
+                    <div class="p-6 rounded-xl shadow-md text-center w-48 h-48 bg-[#87CEEB] dark:bg-sky-700 text-[#343A40] dark:text-gray-200 flex flex-col justify-center items-center">
+                        <p class="text-3xl font-extrabold">5</p>
+                        <h3 class="text-lg font-semibold mt-2">Care Team Members</h3>
+                    </div>
+                    <div class="p-6 rounded-xl shadow-md text-center w-48 h-48 bg-[#87CEEB] dark:bg-sky-700 text-[#343A40] dark:text-gray-200 flex flex-col justify-center items-center">
+                        <p class="text-3xl font-extrabold">7</p>
+                        <h3 class="text-lg font-semibold mt-2">Medications</h3>
+                    </div>
+                    <div class="p-6 rounded-xl shadow-md text-center w-48 h-48 bg-[#87CEEB] dark:bg-sky-700 text-[#343A40] dark:text-gray-200 flex flex-col justify-center items-center">
+                        <p class="text-3xl font-extrabold">30</p>
+                        <h3 class="text-lg font-semibold mt-2">Days Since Last Visit</h3>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Section -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl">
+                    <h3 class="text-2xl font-bold mb-6 text-[#343A40] dark:text-gray-200">Recent Activity</h3>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-100">Appointment Reminder</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Upcoming appointment with Dr. Anand Kumar on *Oct 26, 2024 at 10:30 AM*.</p>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-100">Medication Reminder</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Time to take your *Amoxicillin* dose.</p>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-100">Vitals Logged</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Blood Pressure reading of *120/80 mmHg* from your last visit. <span class="font-medium text-green-600 dark:text-green-400">Reading is excellent!</span></p>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-100">New Message</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Dr. Sanjay Menon responded: "Your test results look great. Keep up the good work!"</p>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-100">Lab Results</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">New lab results for your general blood work are now *available*.</p>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-100">Milestone Achieved</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Congratulations! You've taken your medications on time for *30 days* in a row. Keep it up!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Profile Content (initially hidden) -->
+            <div id="profileContent" class="category-content hidden">
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl">
+                    <h3 class="text-2xl font-bold mb-6 text-[#343A40] dark:text-gray-200">My Profile</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <div class="flex-shrink-0 text-indigo-500 dark:text-indigo-400">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-gray-500 dark:text-gray-400">Name</p>
+                                <p class="text-lg font-medium text-gray-800 dark:text-gray-100">Rohan Sharma</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="flex-shrink-0 text-indigo-500 dark:text-indigo-400">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zM5.5 8a.5.5 0 01.5-.5h2a.5.5 0 010 1H6a.5.5 0 01-.5-.5zM12 13a.5.5 0 01.5-.5h.5a.5.5 0 010 1h-.5a.5.5 0 01-.5-.5zM8 8a.5.5 0 01.5-.5h2a.5.5 0 010 1h-2a.5.5 0 01-.5-.5z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-gray-500 dark:text-gray-400">Patient ID</p>
+                                <p class="text-lg font-medium text-gray-800 dark:text-gray-100">P-987654</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="flex-shrink-0 text-indigo-500 dark:text-indigo-400">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10 2a8 8 0 100 16A8 8 0 0010 2zm0 14A6 6 0 1110 4a6 6 0 010 12zM9 9a1 1 0 102 0V6a1 1 0 10-2 0v3z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-gray-500 dark:text-gray-400">Date of Birth</p>
+                                <p class="text-lg font-medium text-gray-800 dark:text-gray-100">15/05/1990</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="flex-shrink-0 text-indigo-500 dark:text-indigo-400">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.957.705l1.07 3.99a1 1 0 01-.214.945l-1.472 1.472a12.001 12.001 0 005.816 5.816l1.472-1.472a1 1 0 01.945-.214l3.99 1.07a1 1 0 01.705.957V18a1 1 0 01-1 1h-2a17 17 0 01-15.006-15H2a1 1 0 01-1-1z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-gray-500 dark:text-gray-400">Emergency Contact</p>
+                                <p class="text-lg font-medium text-gray-800 dark:text-gray-100">+91 98765 43210</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Doctors Content -->
+            <div id="doctorsContent" class="category-content hidden">
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl mb-10">
+                    <h3 class="text-2xl font-bold mb-6 text-[#343A40] dark:text-gray-200">Your Care Team</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        <!-- Doctor 1 -->
+                        <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-6 flex flex-col items-center text-center shadow-sm">
+                            <img src="https://placehold.co/128x128/87CEEB/343A40?text=Dr+A" alt="Dr. Anand Kumar" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+                            <h4 class="text-xl font-semibold mb-1 text-[#343A40] dark:text-gray-200">Dr. Anand Kumar</h4>
+                            <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Cardiology</p>
+                            <p class="text-sm mt-2 text-gray-700 dark:text-gray-300">Apollo Hospital, Chennai</p>
+                            <p class="text-sm text-gray-700 dark:text-gray-300">Exp: <span class="font-semibold">15 years</span></p>
+                            <p class="text-sm text-gray-700 dark:text-gray-300">Response Time: <span class="font-semibold">1 hr</span></p>
+                            <p class="text-sm text-gray-700 dark:text-gray-300">Next Availability: <span class="font-semibold text-green-600 dark:text-green-400">Today, 2:00 PM</span></p>
+                            <p class="text-sm mb-4 text-gray-700 dark:text-gray-300">Last Visit: <span class="font-semibold">Oct 2, 2024</span></p>
+                            <div class="flex space-x-2 mt-auto w-full">
+                                <button class="flex-1 bg-[#87CEEB] dark:bg-sky-700 text-white py-2 px-4 rounded-full text-sm font-medium transition-colors hover:bg-[#007BFF] dark:hover:bg-blue-800">Book</button>
+                                <button class="flex-1 bg-gray-200 dark:bg-gray-600 text-[#343A40] dark:text-gray-200 py-2 px-4 rounded-full text-sm font-medium transition-colors hover:bg-gray-300 dark:hover:bg-gray-500">Text</button>
+                                <button class="flex-1 bg-gray-200 dark:bg-gray-600 text-[#343A40] dark:text-gray-200 py-2 px-4 rounded-full text-sm font-medium transition-colors hover:bg-gray-300 dark:hover:bg-gray-500">Mail</button>
+                            </div>
+                        </div>
+                        <!-- Doctor 2 -->
+                        <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-6 flex flex-col items-center text-center shadow-sm">
+                            <img src="https://placehold.co/128x128/87CEEB/343A40?text=Dr+P" alt="Dr. Priya Reddy" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+                            <h4 class="text-xl font-semibold mb-1 text-[#343A40] dark:text-gray-200">Dr. Priya Reddy</h4>
+                            <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Dermatology</p>
+                            <p class="text-sm mt-2 text-gray-700 dark:text-gray-300">Fortis Malar Hospital, Chennai</p>
+                            <p class="text-sm text-gray-700 dark:text-gray-300">Exp: <span class="font-semibold">8 years</span></p>
+                            <p class="text-sm text-gray-700 dark:text-gray-300">Response Time: <span class="font-semibold">3 hrs</span></p>
+                            <p class="text-sm text-gray-700 dark:text-gray-300">Next Availability: <span class="font-semibold text-green-600 dark:text-green-400">Tomorrow, 10:00 AM</span></p>
+                            <p class="text-sm mb-4 text-gray-700 dark:text-gray-300">Last Visit: <span class="font-semibold">Nov 15, 2024</span></p>
+                            <div class="flex space-x-2 mt-auto w-full">
+                                <button class="flex-1 bg-[#87CEEB] dark:bg-sky-700 text-white py-2 px-4 rounded-full text-sm font-medium transition-colors hover:bg-[#007BFF] dark:hover:bg-blue-800">Book</button>
+                                <button class="flex-1 bg-gray-200 dark:bg-gray-600 text-[#343A40] dark:text-gray-200 py-2 px-4 rounded-full text-sm font-medium transition-colors hover:bg-gray-300 dark:hover:bg-gray-500">Text</button>
+                                <button class="flex-1 bg-gray-200 dark:bg-gray-600 text-[#343A40] dark:text-gray-200 py-2 px-4 rounded-full text-sm font-medium transition-colors hover:bg-gray-300 dark:hover:bg-gray-500">Mail</button>
+                            </div>
+                        </div>
+                        <!-- Doctor 3 -->
+                        <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-6 flex flex-col items-center text-center shadow-sm">
+                            <img src="https://placehold.co/128x128/87CEEB/343A40?text=Dr+S" alt="Dr. Sanjay Menon" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+                            <h4 class="text-xl font-semibold mb-1 text-[#343A40] dark:text-gray-200">Dr. Sanjay Menon</h4>
+                            <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Family Medicine</p>
+                            <p class="text-sm mt-2 text-gray-700 dark:text-gray-300">Vijaya Hospital, Chennai</p>
+                            <p class="text-sm text-gray-700 dark:text-gray-300">Exp: <span class="font-semibold">20 years</span></p>
+                            <p class="text-sm text-gray-700 dark:text-gray-300">Response Time: <span class="font-semibold">2 hrs</span></p>
+                            <p class="text-sm text-gray-700 dark:text-gray-300">Next Availability: <span class="font-semibold text-red-600 dark:text-red-400">Not available</span></p>
+                            <p class="text-sm mb-4 text-gray-700 dark:text-gray-300">Last Visit: <span class="font-semibold">Today</span></p>
+                            <div class="flex space-x-2 mt-auto w-full">
+                                <button class="flex-1 bg-gray-400 dark:bg-gray-500 text-white py-2 px-4 rounded-full text-sm font-medium cursor-not-allowed">Book</button>
+                                <button class="flex-1 bg-gray-200 dark:bg-gray-600 text-[#343A40] dark:text-gray-200 py-2 px-4 rounded-full text-sm font-medium transition-colors hover:bg-gray-300 dark:hover:bg-gray-500">Text</button>
+                                <button class="flex-1 bg-gray-200 dark:bg-gray-600 text-[#343A40] dark:text-gray-200 py-2 px-4 rounded-full text-sm font-medium transition-colors hover:bg-gray-300 dark:hover:bg-gray-500">Mail</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments Content -->
+            <div id="appointmentsContent" class="category-content hidden">
+                <!-- Upcoming Appointments Section -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl mb-10">
+                    <h3 class="text-2xl font-bold mb-6 text-[#343A40] dark:text-gray-200">Upcoming Appointments</h3>
+                    <div class="space-y-4">
+                        <!-- Appointment 1 -->
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-100">Dr. Anand Kumar</h4>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Oct 26, 2024 at 10:30 AM</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="bg-gray-200 dark:bg-gray-600 text-[#343A40] dark:text-gray-200 py-2 px-4 rounded-full text-sm font-medium transition-colors hover:bg-gray-300 dark:hover:bg-gray-500">Reschedule</button>
+                                <button class="bg-red-500 dark:bg-red-700 text-white py-2 px-4 rounded-full text-sm font-medium transition-colors hover:bg-red-600 dark:hover:bg-red-800">Cancel</button>
+                            </div>
+                        </div>
+                        <!-- Appointment 2 -->
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-100">Dr. Priya Reddy</h4>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Oct 28, 2024 at 3:00 PM</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="bg-gray-200 dark:bg-gray-600 text-[#343A40] dark:text-gray-200 py-2 px-4 rounded-full text-sm font-medium transition-colors hover:bg-gray-300 dark:hover:bg-gray-500">Reschedule</button>
+                                <button class="bg-red-500 dark:bg-red-700 text-white py-2 px-4 rounded-full text-sm font-medium transition-colors hover:bg-red-600 dark:hover:bg-red-800">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Appointments Section -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl mb-10">
+                    <h3 class="text-2xl font-bold mb-6 text-[#343A40] dark:text-gray-200">Recent Appointments</h3>
+                    <div class="space-y-4">
+                        <!-- Recent Appointment 1 -->
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-100">Dr. Sanjay Menon</h4>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Oct 19, 2024</p>
+                            </div>
+                            <span class="text-sm font-medium text-green-600 dark:text-green-400">Completed</span>
+                        </div>
+                        <!-- Recent Appointment 2 -->
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-100">Dr. Anand Kumar</h4>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Oct 10, 2024</p>
+                            </div>
+                            <span class="text-sm font-medium text-green-600 dark:text-green-400">Completed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Summary Content -->
+            <div id="healthSummaryContent" class="category-content hidden">
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl">
+                    <h3 class="text-2xl font-bold mb-6 text-[#343A40] dark:text-gray-200">Health Summary</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Patient Info -->
+                        <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow-sm">
+                            <h4 class="text-lg font-semibold mb-2 text-[#343A40] dark:text-gray-200">Patient Info</h4>
+                            <div class="flex items-center space-x-4">
+                                <img src="https://placehold.co/64x64/E0E7FF/5C6BC0?text=RS" alt="Rohan Sharma" class="w-16 h-16 rounded-full">
+                                <div>
+                                    <p class="text-base font-medium text-gray-800 dark:text-gray-100">Rohan Sharma</p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Age: 34</p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Patient ID: P-987654</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Primary Diagnoses -->
+                        <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow-sm">
+                            <h4 class="text-lg font-semibold mb-2 text-[#343A40] dark:text-gray-200">Primary Diagnoses</h4>
+                            <ul class="list-disc list-inside text-sm text-gray-600 dark:text-gray-300 space-y-1">
+                                <li>Hypertension</li>
+                                <li>Type 2 Diabetes</li>
+                                <li>Chronic Back Pain</li>
+                            </ul>
+                        </div>
+                        <!-- Recent Vitals -->
+                        <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow-sm">
+                            <h4 class="text-lg font-semibold mb-2 text-[#343A40] dark:text-gray-200">Recent Vitals</h4>
+                            <ul class="text-sm space-y-1 text-gray-800 dark:text-gray-100">
+                                <li><span class="font-medium">BP:</span> 128/82 mmHg</li>
+                                <li><span class="font-medium">Heart Rate:</span> 72 bpm</li>
+                                <li><span class="font-medium">Blood Sugar:</span> 115 mg/dL</li>
+                                <li><span class="font-medium">Weight:</span> 78 kg</li>
+                            </ul>
+                        </div>
+                        <!-- Recent Lab Results -->
+                        <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow-sm">
+                            <h4 class="text-lg font-semibold mb-2 text-[#343A40] dark:text-gray-200">Recent Lab Results</h4>
+                            <ul class="text-sm space-y-1 text-gray-800 dark:text-gray-100">
+                                <li><span class="font-medium">HbA1c:</span> 6.8% (Sep 20, 2024)</li>
+                                <li><span class="font-medium">Cholesterol:</span> 180 mg/dL (Sep 18, 2024)</li>
+                                <li><span class="font-medium">Kidney Function:</span> Normal (Sep 18, 2024)</li>
+                            </ul>
+                        </div>
+                        <!-- Risk Alerts -->
+                        <div class="p-4 bg-red-100 dark:bg-red-900 rounded-lg shadow-sm text-red-700 dark:text-red-300">
+                            <h4 class="text-lg font-semibold mb-2">Risk Alerts</h4>
+                            <p class="text-sm font-medium">Blood Pressure reading was high during last visit.</p>
+                            <p class="text-sm font-medium">Doctor's Remark: Need to follow-up on medication adherence.</p>
+                        </div>
+                        <!-- Progress Overview -->
+                        <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow-sm">
+                            <h4 class="text-lg font-semibold mb-2 text-[#343A40] dark:text-gray-200">Progress Overview</h4>
+                            <div class="flex items-center space-x-2">
+                                <p class="text-sm text-gray-800 dark:text-gray-100">Blood Pressure trend is improving.</p>
+                                <span class="text-green-500 dark:text-green-400">▲</span>
+                            </div>
+                            <div class="flex items-center space-x-2 mt-1">
+                                <p class="text-sm text-gray-800 dark:text-gray-100">Weight has been stable.</p>
+                                <span class="text-gray-500 dark:text-gray-400">▶</span>
+                            </div>
+                        </div>
+                        <!-- Goals & Targets -->
+                        <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow-sm">
+                            <h4 class="text-lg font-semibold mb-2 text-[#343A40] dark:text-gray-200">Goals & Targets</h4>
+                            <ul class="list-disc list-inside text-sm text-gray-600 dark:text-gray-300 space-y-1">
+                                <li>BP target below 130/80 mmHg</li>
+                                <li>Reach 10,000 steps daily</li>
+                            </ul>
+                        </div>
+                        <!-- Next Appointment -->
+                        <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow-sm">
+                            <h4 class="text-lg font-semibold mb-2 text-[#343A40] dark:text-gray-200">Next Appointment</h4>
+                            <p class="text-sm font-medium text-gray-800 dark:text-gray-100">Dr. Anand Kumar on Oct 26, 2024 at 10:30 AM</p>
+                        </div>
+                        <!-- Doctor Contact -->
+                        <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg shadow-sm">
+                            <h4 class="text-lg font-semibold mb-2 text-[#343A40] dark:text-gray-200">Doctor's Contact</h4>
+                            <p class="text-sm font-medium text-gray-800 dark:text-gray-100">For urgent queries, contact Dr. Priya Reddy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Medications Content -->
+            <div id="medicationsContent" class="category-content hidden">
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl">
+                    <h3 class="text-2xl font-bold mb-6 text-[#343A40] dark:text-gray-200">Your Medications</h3>
+                    <div class="space-y-4">
+                        <!-- Medication 1 -->
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-100">Amoxicillin</h4>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">500mg, 3 times a day</p>
+                                <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">For <span class="font-semibold">7 days</span></p>
+                            </div>
+                            <span class="text-sm font-medium text-blue-600 dark:text-blue-400">Due today</span>
+                        </div>
+                        <!-- Medication 2 -->
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-100">Metformin</h4>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">850mg, 2 times a day</p>
+                                <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">For <span class="font-semibold">90 days</span></p>
+                            </div>
+                            <span class="text-sm font-medium text-green-600 dark:text-green-400">On schedule</span>
+                        </div>
+                        <!-- Medication 3 -->
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-100">Aspirin</h4>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">81mg, once a day</p>
+                                <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">For <span class="font-semibold">Ongoing</span></p>
+                            </div>
+                            <span class="text-sm font-medium text-green-600 dark:text-green-400">On schedule</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vitals & Tracking Content -->
+            <div id="vitalsContent" class="category-content hidden">
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl mb-10">
+                    <h3 class="text-2xl font-bold mb-6 text-[#343A40] dark:text-gray-200">Vitals Log</h3>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-100">Blood Pressure</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Reading of *120/80 mmHg* on Oct 20, 2024. <span class="font-medium text-green-600 dark:text-green-400">Excellent!</span></p>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-100">Heart Rate</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Reading of *75 bpm* on Oct 20, 2024. <span class="font-medium text-green-600 dark:text-green-400">Good</span></p>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-100">Blood Glucose</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Reading of *110 mg/dL* on Oct 19, 2024. <span class="font-medium text-orange-600 dark:text-orange-400">Slightly high</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl">
+                    <h3 class="text-2xl font-bold mb-6 text-[#343A40] dark:text-gray-200">Blood Pressure Trend</h3>
+                    <div class="w-full h-64 flex justify-center items-center">
+                        <svg class="w-full h-full text-[#343A40] dark:text-[#F8F9FA]" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="chartTitle" preserveAspectRatio="xMidYMid meet">
+                            <title id="chartTitle">Blood Pressure Readings Over Time</title>
+                            <!-- Grid lines -->
+                            <g class="grid-lines" stroke="#e0e0e0" stroke-width="1" shape-rendering="crispEdges">
+                                <line x1="50" y1="20" x2="350" y2="20" />
+                                <line x1="50" y1="70" x2="350" y2="70" />
+                                <line x1="50" y1="120" x2="350" y2="120" />
+                                <line x1="50" y1="170" x2="350" y2="170" />
+                            </g>
+                            <!-- Data points -->
+                            <g class="data-points" fill="currentColor" stroke="currentColor" stroke-width="2">
+                                <!-- Data points and line for Systolic BP -->
+                                <circle cx="50" cy="120" r="5" fill="#007BFF" dark:fill="#007BFF"/>
+                                <circle cx="125" cy="100" r="5" fill="#007BFF" dark:fill="#007BFF"/>
+                                <circle cx="200" cy="90" r="5" fill="#007BFF" dark:fill="#007BFF"/>
+                                <circle cx="275" cy="110" r="5" fill="#007BFF" dark:fill="#007BFF"/>
+                                <circle cx="350" cy="80" r="5" fill="#007BFF" dark:fill="#007BFF"/>
+                                <path d="M50 120 L125 100 L200 90 L275 110 L350 80" fill="none" stroke="#007BFF" dark:stroke="#007BFF" stroke-width="2" />
+                                <!-- Data points and line for Diastolic BP -->
+                                <circle cx="50" cy="170" r="5" fill="#87CEEB" dark:fill="#87CEEB"/>
+                                <circle cx="125" cy="150" r="5" fill="#87CEEB" dark:fill="#87CEEB"/>
+                                <circle cx="200" cy="140" r="5" fill="#87CEEB" dark:fill="#87CEEB"/>
+                                <circle cx="275" cy="160" r="5" fill="#87CEEB" dark:fill="#87CEEB"/>
+                                <circle cx="350" cy="130" r="5" fill="#87CEEB" dark:fill="#87CEEB"/>
+                                <path d="M50 170 L125 150 L200 140 L275 160 L350 130" fill="none" stroke="#87CEEB" dark:stroke="#87CEEB" stroke-width="2" />
+                            </g>
+                            <!-- Labels and Axes Titles -->
+                            <g class="labels" font-family="sans-serif" font-size="12" fill="#343A40" dark:fill="#d1d5db">
+                                <!-- Y-axis labels -->
+                                <text x="40" y="175" text-anchor="end" fill="currentColor">80</text>
+                                <text x="40" y="125" text-anchor="end" fill="currentColor">100</text>
+                                <text x="40" y="75" text-anchor="end" fill="currentColor">120</text>
+                                <text x="40" y="25" text-anchor="end" fill="currentColor">140</text>
+                                <text x="50" y="195" text-anchor="middle" fill="currentColor">Oct 1</text>
+                                <text x="125" y="195" text-anchor="middle" fill="currentColor">Oct 5</text>
+                                <text x="200" y="195" text-anchor="middle" fill="currentColor">Oct 10</text>
+                                <text x="275" y="195" text-anchor="middle" fill="currentColor">Oct 15</text>
+                                <text x="350" y="195" text-anchor="middle" fill="currentColor">Oct 20</text>
+                                <!-- Y-axis title -->
+                                <text x="10" y="100" text-anchor="middle" transform="rotate(-90 10 100)" fill="currentColor">BP (mmHg)</text>
+                                <!-- X-axis title -->
+                                <text x="200" y="188" text-anchor="middle" fill="currentColor">Date</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Results Content -->
+            <div id="testResultsContent" class="category-content hidden">
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl">
+                    <h3 class="text-2xl font-bold mb-6 text-[#343A40] dark:text-gray-200">Lab Results</h3>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-100">General Blood Work</h4>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Collected: Oct 20, 2024</p>
+                            </div>
+                            <span class="text-sm font-medium text-green-600 dark:text-green-400">Available</span>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-100">Thyroid Panel</h4>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Collected: Oct 15, 2024</p>
+                            </div>
+                            <span class="text-sm font-medium text-green-600 dark:text-green-400">Available</span>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-100">Cholesterol Test</h4>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Collected: Oct 21, 2024</p>
+                            </div>
+                            <span class="text-sm font-medium text-orange-600 dark:text-orange-400">Pending</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Content -->
+            <div id="messagesContent" class="category-content hidden">
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl flex flex-col h-full">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-[#343A40] dark:text-gray-200">Messages</h3>
+                        <button class="bg-[#007BFF] dark:bg-blue-700 text-white py-2 px-4 rounded-full text-sm font-medium transition-colors hover:bg-blue-600 dark:hover:bg-blue-800">
+                            New Message
+                        </button>
+                    </div>
+                    <div class="flex-1 flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4">
+                        <!-- Conversations List -->
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg w-full md:w-1/3 overflow-y-auto">
+                            <h4 class="font-semibold mb-4 text-gray-800 dark:text-gray-100">Inbox</h4>
+                            <div class="space-y-2">
+                                <div class="p-3 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors cursor-pointer">
+                                    <h5 class="font-medium text-gray-800 dark:text-gray-100">Dr. Anand Kumar</h5>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 truncate">RE: Your test results are in...</p>
+                                </div>
+                                <div class="p-3 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors cursor-pointer">
+                                    <h5 class="font-medium text-gray-800 dark:text-gray-100">Dr. Priya Reddy</h5>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 truncate">Your skin regimen has been updated.</p>
+                                </div>
+                                <div class="p-3 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors cursor-pointer bg-blue-100 dark:bg-blue-900 border-l-4 border-blue-500 dark:border-blue-300">
+                                    <h5 class="font-semibold text-blue-800 dark:text-blue-200">Support Team</h5>
+                                    <p class="text-xs font-semibold text-blue-600 dark:text-blue-400 truncate">Regarding your recent bill. (1 unread)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Message Thread -->
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg w-full md:w-2/3 flex flex-col">
+                            <h4 class="font-semibold mb-4 text-gray-800 dark:text-gray-100">Support Team</h4>
+                            <div class="flex-1 space-y-4 overflow-y-auto pr-2">
+                                <!-- Example messages -->
+                                <div class="flex justify-end">
+                                    <div class="bg-[#007BFF] dark:bg-blue-700 text-white p-3 rounded-lg max-w-[75%]">Hello, I have a question about my recent bill.</div>
+                                </div>
+                                <div class="flex justify-start">
+                                    <div class="bg-gray-200 dark:bg-gray-600 text-[#343A40] dark:text-gray-200 p-3 rounded-lg max-w-[75%]">Hello Rohan. Could you please specify which bill you're referring to?</div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex space-x-2">
+                                <input type="text" class="flex-1 p-2 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#007BFF] dark:bg-gray-800" placeholder="Type your message...">
+                                <button class="bg-[#007BFF] dark:bg-blue-700 text-white p-2 rounded-lg transition-colors hover:bg-blue-600 dark:hover:bg-blue-800">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Billing Content -->
+            <div id="billingContent" class="category-content hidden">
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl">
+                    <h3 class="text-2xl font-bold mb-6 text-[#343A40] dark:text-gray-200">Billing & Payments</h3>
+                    <!-- Outstanding Balance Summary -->
+                    <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg mb-8 shadow-sm">
+                        <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Outstanding Balance</h4>
+                        <p class="text-4xl font-bold mt-2 text-[#007BFF] dark:text-blue-400">₹ 2,500</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Due: Nov 25, 2024</p>
+                        <button class="bg-[#007BFF] dark:bg-blue-700 text-white py-2 px-6 rounded-full text-sm font-medium mt-4 transition-colors hover:bg-blue-600 dark:hover:bg-blue-800">Pay Now</button>
+                    </div>
+                    <!-- Recent Payments -->
+                    <div class="mb-8">
+                        <h4 class="text-xl font-semibold mb-4 text-[#343A40] dark:text-gray-200">Recent Payments</h4>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h5 class="font-medium text-gray-800 dark:text-gray-100">Teleconsultation - Dr. Kumar</h5>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Oct 20, 2024 via UPI</p>
+                                </div>
+                                <span class="text-lg font-semibold text-green-600 dark:text-green-400">- ₹ 500</span>
+                            </div>
+                            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h5 class="font-medium text-gray-800 dark:text-gray-100">Lab Test - Blood Work</h5>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Oct 18, 2024 via Credit Card</p>
+                                </div>
+                                <span class="text-lg font-semibold text-green-600 dark:text-green-400">- ₹ 1,200</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Invoices / Bills -->
+                    <div>
+                        <h4 class="text-xl font-semibold mb-4 text-[#343A40] dark:text-gray-200">Invoices / Bills</h4>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h5 class="font-medium text-gray-800 dark:text-gray-100">Invoice #001234</h5>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Hospital Visit - Oct 25, 2024</p>
+                                </div>
+                                <button class="text-sm font-medium text-[#007BFF] dark:text-blue-400 hover:underline">Download PDF</button>
+                            </div>
+                            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h5 class="font-medium text-gray-800 dark:text-gray-100">Invoice #001233</h5>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Telemedicine Consultation - Oct 20, 2024</p>
+                                </div>
+                                <button class="text-sm font-medium text-[#007BFF] dark:text-blue-400 hover:underline">Download PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Content -->
+            <div id="emergencyContent" class="category-content hidden">
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl">
+                    <h3 class="text-2xl font-bold mb-6 text-[#343A40] dark:text-gray-200">Emergency</h3>
+                    <!-- Emergency Call Button -->
+                    <div class="flex justify-center items-center mb-10">
+                        <button class="bg-red-600 dark:bg-red-700 text-white font-bold py-6 px-10 rounded-full text-xl shadow-lg transition-colors hover:bg-red-700 dark:hover:bg-red-800">
+                            Call Emergency Helpline
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Emergency Contacts -->
+                        <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg shadow-sm">
+                            <h4 class="text-lg font-semibold mb-3 text-[#343A40] dark:text-gray-200">Emergency Contacts</h4>
+                            <ul class="space-y-3 text-sm text-gray-800 dark:text-gray-100">
+                                <li>
+                                    <span class="font-semibold">Ambulance:</span> 108
+                                </li>
+                                <li>
+                                    <span class="font-semibold">Dr. Anand Kumar:</span> +91 98765 43210
+                                </li>
+                                <li>
+                                    <span class="font-semibold">Next-of-Kin:</span> +91 99887 76655
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- Nearest Hospital -->
+                        <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg shadow-sm">
+                            <h4 class="text-lg font-semibold mb-3 text-[#343A40] dark:text-gray-200">Nearest Hospital</h4>
+                            <p class="text-sm font-medium mb-1 text-gray-800 dark:text-gray-100">Apollo Hospital, Chennai</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Greams Road, Thousand Lights, Chennai, Tamil Nadu</p>
+                            <a href="#" class="text-sm font-medium text-[#007BFF] dark:text-blue-400 hover:underline block mt-2">View on Map</a>
+                        </div>
+                    </div>
+
+                    <!-- Patient Emergency Info -->
+                    <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg shadow-sm mt-6">
+                        <h4 class="text-lg font-semibold mb-3 text-[#343A40] dark:text-gray-200">Patient Emergency Information</h4>
+                        <ul class="text-sm space-y-1 text-gray-800 dark:text-gray-100">
+                            <li><span class="font-semibold">Blood Group:</span> O+</li>
+                            <li><span class="font-semibold">Allergies:</span> Penicillin, Peanuts</li>
+                            <li><span class="font-semibold">Chronic Conditions:</span> Hypertension, Type 2 Diabetes</li>
+                            <li><span class="font-semibold">Instructions:</span> See My Doctors page for full care team details.</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Emergency Card & Tracking -->
+                    <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg shadow-sm mt-6 flex justify-between items-center flex-wrap">
+                         <div>
+                            <h4 class="text-lg font-semibold mb-1 text-[#343A40] dark:text-gray-200">Live Tracking</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Share your location with hospital.</p>
+                         </div>
+                         <button class="bg-gray-200 dark:bg-gray-600 text-[#343A40] dark:text-gray-200 py-2 px-4 rounded-full text-sm font-medium transition-colors hover:bg-gray-300 dark:hover:bg-gray-500 mt-2 md:mt-0">
+                            Download Emergency Card
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const categoryContents = document.querySelectorAll('.category-content');
+        const themeToggle = document.getElementById('theme-toggle');
+
+        // Mapping button IDs to color classes
+        const categoryColors = {
+            'dashboardBtn': 'blue',
+            'profileButton': 'indigo',
+            'doctorsBtn': 'purple',
+            'appointmentsBtn': 'rose',
+            'healthSummaryBtn': 'fuchsia',
+            'medicationsBtn': 'pink',
+            'vitalsBtn': 'orange',
+            'testResultsBtn': 'teal',
+            'messagesBtn': 'cyan',
+            'billingBtn': 'green',
+            'emergencyBtn': 'red'
+        };
+
+        // Function to reset all buttons and content to default
+        const resetCategories = () => {
+            categoryButtons.forEach(btn => {
+                const color = categoryColors[btn.id];
+                btn.classList.remove('active');
+                btn.classList.remove('text-${color}-600', 'border-${color}-600', 'dark:text-${color}-400', 'border-l-4');
+                btn.classList.add('text-gray-600', 'dark:text-gray-400', 'border-transparent');
+            });
+            categoryContents.forEach(content => {
+                content.classList.add('hidden');
+            });
+        };
+
+        // Add click listener to each category button
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                try {
+                    const clickedButton = event.currentTarget;
+                    const buttonId = clickedButton.id;
+                    const targetId = clickedButton.dataset.target;
+                    const color = categoryColors[buttonId];
+
+                    // Reset all categories first
+                    resetCategories();
+
+                    // Style the clicked button
+                    clickedButton.classList.add('active', 'text-${color}-600', 'dark:text-${color}-400');
+                    clickedButton.classList.remove('text-gray-600');
+                    
+                    // Add a colored border to the left for active state
+                    if (color) {
+                        clickedButton.classList.add('border-l-4', 'border-${color}-600', 'dark:border-${color}-400');
+                    }
+
+                    // Show the corresponding content
+                    const targetContent = document.getElementById(targetId);
+                    if (targetContent) {
+                        targetContent.classList.remove('hidden');
+                    }
+                } catch (error) {
+                    console.error('Error handling category button click:', error);
+                }
+            });
+        });
+
+        // Set the initial active state for the Dashboard on page load
+        window.addEventListener('load', () => {
+            try {
+                const dashboardBtn = document.getElementById('dashboardBtn');
+                const dashboardContent = document.getElementById('dashboardContent');
+                const color = categoryColors['dashboardBtn'];
+
+                // Style the button and show the content
+                dashboardBtn.classList.add('active', 'text-${color}-600', 'dark:text-${color}-400');
+                dashboardBtn.classList.remove('text-gray-600');
+                
+                // Add a colored border to the left for active state
+                if (color) {
+                    dashboardBtn.classList.add('border-l-4', 'border-${color}-600', 'dark:border-${color}-400');
+                }
+
+                dashboardContent.classList.remove('hidden');
+            } catch (error) {
+                console.error('Error setting initial dashboard state:', error);
+            }
+        });
+
+        // Theme toggle functionality
+        themeToggle.addEventListener('click', () => {
+            try {
+                document.body.classList.toggle('dark');
+                const isDarkMode = document.body.classList.contains('dark');
+                if (isDarkMode) {
+                    themeToggle.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 110 20A10 10 0 0112 2zm0 18a8 8 0 100-16 8 8 0 000 16zM12 4a8 8 0 00-6.928 3.928A8.01 8.01 0 0112 4z"/></svg>';
+                } else {
+                    themeToggle.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>';
+                }
+            } catch (error) {
+                console.error('Error toggling theme:', error);
+            }
+        });
+    </script>
+</body>
+</html>

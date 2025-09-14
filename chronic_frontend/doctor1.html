@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor's Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1A243F;
+        }
+        .bg-urgent {
+            background-color: #fef2f2;
+        }
+        .border-urgent {
+            border-color: #f87171;
+        }
+        /* Custom styles for chat scrollbar */
+        .chat-history::-webkit-scrollbar {
+            width: 8px;
+        }
+        .chat-history::-webkit-scrollbar-track {
+            background: #1A243F;
+            border-radius: 10px;
+        }
+        .chat-history::-webkit-scrollbar-thumb {
+            background-color: #4A5568;
+            border-radius: 10px;
+            border: 2px solid #1A243F;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #87CEEB, #007BFF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen bg-[#1A243F] text-gray-200">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#1A243F] p-4 flex flex-col items-center shadow-lg transition-all duration-300">
+        <div class="mb-8 w-full flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-[#87CEEB]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9.273a.75.75 0 0 1 .796-.062l5.772 3.848a.75.75 0 0 1 0 1.224l-5.772 3.848a.75.75 0 0 1-.796-.062A.75.75 0 0 1 7.5 17.25V6.75a.75.75 0 0 1 .728-.777zM4.5 12a7.5 7.5 0 1 1 15 0a7.5 7.5 0 0 1-15 0z" />
+            </svg>
+            <span class="ml-2 text-2xl font-bold tracking-tight gradient-text">Dr. Rohan Sharma</span>
+        </div>
+        <nav class="flex-grow w-full space-y-2">
+            <!-- Sidebar categories -->
+            <button class="sidebar-item flex items-center w-full px-4 py-3 rounded-xl transition-all duration-200 hover:scale-105 focus:outline-none" data-section="dashboard">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10a.75.75 0 0 1 .75-.75h16.5a.75.75 0 0 1 .75.75v11.5a.75.75 0 0 1-.75.75H3.75a.75.75 0 0 1-.75-.75V10zM12 4.5a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1-.75-.75v-4.5zM3.75 4.5a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1-.75-.75v-4.5zM12 10.5a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1-.75-.75v-4.5zM15.75 10.5a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1-.75-.75v-4.5zM9.75 10.5a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1-.75-.75v-4.5zM6.75 10.5a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1-.75-.75v-4.5z" />
+                </svg>
+                <span class="ml-3 font-medium text-blue-400">Dashboard</span>
+            </button>
+            <button class="sidebar-item flex items-center w-full px-4 py-3 rounded-xl transition-all duration-200 hover:scale-105" data-section="my-patients">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM6 16c0-1.657 3.582-3 8-3s8 1.343 8 3v2a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-2z" />
+                </svg>
+                <span class="ml-3 font-medium text-green-400">My Patients</span>
+            </button>
+            <button class="sidebar-item flex items-center w-full px-4 py-3 rounded-xl transition-all duration-200 hover:scale-105" data-section="appointments">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3.5a1.5 1.5 0 0 1 1.5-1.5h5A1.5 1.5 0 0 1 16 3.5V7M8 7h8M8 7H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2M12 12h.01M12 16h.01M16 12h.01M16 16h.01M8 12h.01M8 16h.01" />
+                </svg>
+                <span class="ml-3 font-medium text-yellow-400">Appointments</span>
+            </button>
+            <button class="sidebar-item flex items-center w-full px-4 py-3 rounded-xl transition-all duration-200 hover:scale-105" data-section="alerts">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.592l-5.772 3.848a.75.75 0 0 1-1.224-.596V6.156c0-.528.583-.846.993-.53l5.772 3.848a.75.75 0 0 1 0 1.192l-5.772 3.848a.75.75 0 0 1-.796.062A.75.75 0 0 1 7.5 17.25V6.75a.75.75 0 0 1 .728-.777zM4.5 12a7.5 7.5 0 1 1 15 0a7.5 7.5 0 0 1-15 0z" />
+                </svg>
+                <span class="ml-3 font-medium text-red-400">Alerts & Notifications</span>
+            </button>
+            <button class="sidebar-item flex items-center w-full px-4 py-3 rounded-xl transition-all duration-200 hover:scale-105" data-section="messages">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5a.5.5 0 1 0 0-1 4 4 0 0 0-4-4v-1a.5.5 0 1 0 0-1v1a5 5 0 0 1 5 5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19a.5.5 0 1 0 0-1 4 4 0 0 0-4-4v-1a.5.5 0 1 0 0-1v1a5 5 0 0 1 5 5z" />
+                </svg>
+                <span class="ml-3 font-medium text-purple-400">Messages</span>
+            </button>
+            <button class="sidebar-item flex items-center w-full px-4 py-3 rounded-xl transition-all duration-200 hover:scale-105" data-section="reports">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 21a.75.75 0 0 1-.75-.75V15a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 .75.75v5.25a.75.75 0 0 1-.75.75h-1.5zM12 21a.75.75 0 0 1-.75-.75V15a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 .75.75v5.25a.75.75 0 0 1-.75.75h-1.5zM15 21a.75.75 0 0 1-.75-.75V15a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 .75.75v5.25a.75.75 0 0 1-.75.75h-1.5zM3.75 19.5h16.5a.75.75 0 0 0 .75-.75v-15a.75.75 0 0 0-.75-.75H3.75a.75.75 0 0 0-.75.75v15a.75.75 0 0 0 .75.75z" />
+                </svg>
+                <span class="ml-3 font-medium text-pink-400">Patient Reports</span>
+            </button>
+            <button class="sidebar-item flex items-center w-full px-4 py-3 rounded-xl transition-all duration-200 hover:scale-105" data-section="analytics">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 11.25a.75.75 0 0 1 .75-.75h.5a.75.75 0 0 1 .75.75v.5a.75.75 0 0 1-.75.75h-.5a.75.75 0 0 1-.75-.75v-.5zM12 16.5a.75.75 0 0 1 .75-.75h.5a.75.75 0 0 1 .75.75v.5a.75.75 0 0 1-.75.75h-.5a.75.75 0 0 1-.75-.75v-.5zM12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" />
+                </svg>
+                <span class="ml-3 font-medium text-teal-400">Analytics & Insights</span>
+            </button>
+        </nav>
+        <div class="mt-8 w-full">
+            <button class="sidebar-item flex items-center w-full px-4 py-3 rounded-xl transition-all duration-200 hover:scale-105" data-section="settings">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 12a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
+                </svg>
+                <span class="ml-3 font-medium text-gray-400">Settings / Profile</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-grow p-6 md:p-10 bg-[#1A243F] overflow-y-auto">
+        <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-gray-200 mb-6 md:mb-10">Dashboard</h1>
+        
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="content-section space-y-8">
+            <!-- Top Stats Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Active Patients -->
+                <div class="bg-[#283857] p-6 rounded-2xl shadow-md transition-all duration-200 transform hover:scale-105">
+                    <p class="text-sm text-gray-400 font-semibold mb-2">Active Patients</p>
+                    <div class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#87CEEB]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM6 16c0-1.657 3.582-3 8-3s8 1.343 8 3v2a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-2z" />
+                        </svg>
+                        <span class="ml-4 text-4xl font-bold text-white">125</span>
+                    </div>
+                </div>
+                <!-- Appointments Today -->
+                <div class="bg-[#283857] p-6 rounded-2xl shadow-md transition-all duration-200 transform hover:scale-105">
+                    <p class="text-sm text-gray-400 font-semibold mb-2">Appointments Today</p>
+                    <div class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#87CEEB]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3.5a1.5 1.5 0 0 1 1.5-1.5h5A1.5 1.5 0 0 1 16 3.5V7M8 7h8M8 7H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2M12 12h.01M12 16h.01M16 12h.01M16 16h.01M8 12h.01M8 16h.01" />
+                        </svg>
+                        <span class="ml-4 text-4xl font-bold text-white">4</span>
+                    </div>
+                </div>
+                <!-- Critical Alerts -->
+                <div class="bg-[#283857] p-6 rounded-2xl shadow-md transition-all duration-200 transform hover:scale-105">
+                    <p class="text-sm text-gray-400 font-semibold mb-2">Critical Alerts</p>
+                    <div class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 12a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
+                        </svg>
+                        <span class="ml-4 text-4xl font-bold text-white">2</span>
+                    </div>
+                </div>
+                <!-- Unread Messages -->
+                <div class="bg-[#283857] p-6 rounded-2xl shadow-md transition-all duration-200 transform hover:scale-105">
+                    <p class="text-sm text-gray-400 font-semibold mb-2">Unread Messages</p>
+                    <div class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5a.5.5 0 1 0 0-1 4 4 0 0 0-4-4v-1a.5.5 0 1 0 0-1v1a5 5 0 0 1 5 5z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19a.5.5 0 1 0 0-1 4 4 0 0 0-4-4v-1a.5.5 0 1 0 0-1v1a5 5 0 0 1 5 5z" />
+                        </svg>
+                        <span class="ml-4 text-4xl font-bold text-white">5</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Alerts Section -->
+            <div class="bg-[#283857] p-6 rounded-2xl shadow-md">
+                <h2 class="text-xl md:text-2xl font-semibold text-white mb-4">Recent Alerts</h2>
+                <ul class="divide-y divide-gray-700">
+                    <li class="py-3 flex items-center justify-between">
+                        <div>
+                            <p class="font-medium text-red-400">Jane Smith</p>
+                            <p class="text-sm text-gray-400">High Blood Pressure alert (160/100 mmHg)</p>
+                        </div>
+                        <span class="text-xs text-gray-500">10:30 AM</span>
+                    </li>
+                    <li class="py-3 flex items-center justify-between">
+                        <div>
+                            <p class="font-medium text-orange-400">John Doe</p>
+                            <p class="text-sm text-gray-400">Missed medication (Insulin) alert</p>
+                        </div>
+                        <span class="text-xs text-gray-500">9:45 AM</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Upcoming Appointments Section -->
+            <div class="bg-[#283857] p-6 rounded-2xl shadow-md">
+                <h2 class="text-xl md:text-2xl font-semibold text-white mb-4">Upcoming Appointments</h2>
+                <ul class="divide-y divide-gray-700">
+                    <li class="py-3 flex items-center justify-between">
+                        <div>
+                            <p class="font-medium text-gray-200">Maria Rodriguez</p>
+                            <p class="text-sm text-gray-400">Follow-up for seasonal allergies</p>
+                        </div>
+                        <span class="text-xs text-gray-500">11:00 AM</span>
+                    </li>
+                    <li class="py-3 flex items-center justify-between">
+                        <div>
+                            <p class="font-medium text-gray-200">David Chen</p>
+                            <p class="text-sm text-gray-400">Annual Check-up</p>
+                        </div>
+                        <span class="text-xs text-gray-500">1:30 PM</span>
+                    </li>
+                    <li class="py-3 flex items-center justify-between">
+                        <div>
+                            <p class="font-medium text-gray-200">Lisa White</p>
+                            <p class="text-sm text-gray-400">Review lab results</p>
+                        </div>
+                        <span class="text-xs text-gray-500">3:00 PM</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Messages Preview -->
+            <div class="bg-[#283857] p-6 rounded-2xl shadow-md">
+                <h2 class="text-xl md:text-2xl font-semibold text-white mb-4">Messages Preview</h2>
+                <ul class="divide-y divide-gray-700">
+                    <li class="py-3">
+                        <p class="font-medium text-gray-200">Peter Jones</p>
+                        <p class="text-sm text-gray-400">"Hi Doctor, I have a question about my medication..."</p>
+                    </li>
+                    <li class="py-3">
+                        <p class="font-medium text-gray-200">Susan Miller</p>
+                        <p class="text-sm text-gray-400">"Can you please send a refill prescription to my pharmacy..."</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-[#283857] p-6 rounded-2xl shadow-md">
+                <h2 class="text-xl md:text-2xl font-semibold text-white mb-4">Quick Actions</h2>
+                <div class="flex flex-wrap gap-4">
+                    <button class="bg-[#007BFF] text-white px-6 py-3 rounded-xl font-medium shadow-sm transition-transform transform hover:scale-105 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50">
+                        Add Patient Note
+                    </button>
+                    <button class="bg-gray-700 text-white px-6 py-3 rounded-xl font-medium shadow-sm transition-transform transform hover:scale-105 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50">
+                        Schedule Appointment
+                    </button>
+                    <button class="bg-gray-700 text-white px-6 py-3 rounded-xl font-medium shadow-sm transition-transform transform hover:scale-105 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50">
+                        Send Broadcast Message
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Patients Section -->
+        <div id="my-patients" class="content-section hidden space-y-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-200">My Patients</h2>
+            <div class="bg-[#283857] p-6 rounded-2xl shadow-md">
+                <p class="text-sm text-gray-400 font-semibold mb-2">Total Patients</p>
+                <div class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#87CEEB]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM6 16c0-1.657 3.582-3 8-3s8 1.343 8 3v2a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-2z" />
+                    </svg>
+                    <span id="patient-count" class="ml-4 text-4xl font-bold text-white">52</span>
+                </div>
+            </div>
+            <div class="bg-[#283857] p-6 rounded-2xl shadow-md">
+                <h3 class="text-xl font-semibold mb-4 text-gray-200">Patient List</h3>
+                <div class="mb-4 flex flex-col sm:flex-row gap-4">
+                    <input type="text" id="patient-search" placeholder="Search by name..." class="flex-grow rounded-xl border border-gray-600 bg-gray-700 text-white p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select id="patient-filter" class="rounded-xl border border-gray-600 bg-gray-700 text-white p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="all">All</option>
+                        <option value="Diabetes">Diabetes</option>
+                        <option value="Hypertension">Hypertension</option>
+                        <option value="Active">Active</option>
+                        <option value="Discharged">Discharged</option>
+                    </select>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-700">
+                        <thead class="bg-gray-800">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Name</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Age</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Condition</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Last Visit</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patient-list" class="bg-[#283857] divide-y divide-gray-700">
+                            <!-- Patient data will be rendered here by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Appointments Category -->
+        <div id="appointments" class="content-section hidden space-y-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-200">Appointments</h2>
+            <div class="bg-[#283857] p-6 rounded-2xl shadow-md">
+                <h3 class="text-xl font-semibold mb-4 text-gray-200">Next Appointment</h3>
+                <div id="next-appointment-card">
+                    <!-- Next appointment will be rendered here by JS -->
+                </div>
+            </div>
+            <div class="bg-[#283857] p-6 rounded-2xl shadow-md">
+                <h3 class="text-xl font-semibold mb-4 text-gray-200">Today's Schedule</h3>
+                <div id="todays-schedule-list">
+                    <!-- Today's schedule will be rendered here by JS -->
+                </div>
+            </div>
+            <div class="bg-[#283857] p-6 rounded-2xl shadow-md">
+                <h3 class="text-xl font-semibold mb-4 text-gray-200">Future Appointments</h3>
+                <div class="aspect-video bg-[#222E4A] rounded-xl flex items-center justify-center text-gray-400">
+                    <p>Calendar View Placeholder</p>
+                </div>
+            </div>
+            <div class="bg-[#283857] p-6 rounded-2xl shadow-md">
+                <h3 class="text-xl font-semibold mb-4 text-gray-200">Pending Patient Requests</h3>
+                <ul id="pending-requests-list" class="divide-y divide-gray-700">
+                    <!-- Requests will be rendered here by JS -->
+                </ul>
+            </div>
+        </div>
+
+        <!-- Alerts & Notifications Category -->
+        <div id="alerts" class="content-section hidden space-y-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-200">Alerts & Notifications</h2>
+            <div class="bg-[#283857] p-6 rounded-2xl shadow-md">
+                <h3 class="text-xl font-semibold mb-4 text-gray-200">Critical Alerts</h3>
+                <div id="critical-alerts-card" class="bg-red-700 text-white p-4 rounded-xl shadow-lg flex justify-between items-center">
+                    <span class="text-sm font-semibold">You have <span id="critical-alert-count">0</span> urgent alerts.</span>
+                    <button class="bg-gray-700 text-white px-4 py-1 rounded-full text-sm font-medium">View All</button>
+                </div>
+            </div>
+            <div class="bg-[#283857] p-6 rounded-2xl shadow-md">
+                <h3 class="text-xl font-semibold mb-4 text-gray-200">Alerts List</h3>
+                <div class="flex gap-2 mb-4">
+                    <button class="alert-filter bg-gray-700 text-white px-4 py-2 rounded-full text-sm font-medium" data-filter="all">All</button>
+                    <button class="alert-filter bg-red-700 text-white px-4 py-2 rounded-full text-sm font-medium" data-filter="High">High</button>
+                    <button class="alert-filter bg-orange-700 text-white px-4 py-2 rounded-full text-sm font-medium" data-filter="Medium">Medium</button>
+                    <button class="alert-filter bg-blue-700 text-white px-4 py-2 rounded-full text-sm font-medium" data-filter="Low">Low</button>
+                </div>
+                <ul id="alert-list" class="divide-y divide-gray-700">
+                    <!-- Alerts will be rendered here by JS -->
+                </ul>
+            </div>
+        </div>
+
+        <!-- Messages Section -->
+        <div id="messages" class="content-section hidden space-y-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-200">Messages</h2>
+            <div class="bg-[#283857] rounded-2xl shadow-md flex h-[600px] overflow-hidden">
+                <!-- Left: Conversations List -->
+                <div class="w-1/3 border-r border-gray-700 p-4 overflow-y-auto">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-gray-200">Conversations</h3>
+                        <button class="bg-[#007BFF] text-white px-4 py-2 rounded-xl text-sm font-medium">New Message</button>
+                    </div>
+                    <div id="conversations-list" class="space-y-2">
+                        <!-- Conversation list rendered here by JS -->
+                    </div>
+                </div>
+                <!-- Right: Active Chat View -->
+                <div class="w-2/3 flex flex-col p-4">
+                    <div id="chat-header" class="border-b border-gray-700 pb-4 mb-4">
+                        <h3 id="chat-patient-name" class="text-lg font-semibold text-gray-200">Select a conversation</h3>
+                    </div>
+                    <div id="chat-history" class="flex-grow overflow-y-auto chat-history space-y-4 p-2">
+                        <!-- Chat messages rendered here by JS -->
+                    </div>
+                    <div id="chat-compose" class="mt-4">
+                        <div class="flex items-center space-x-2">
+                            <input type="text" placeholder="Type a message..." class="flex-grow rounded-xl border border-gray-600 bg-gray-700 p-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <button class="bg-[#007BFF] text-white px-4 py-2 rounded-xl font-medium">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Patient Reports Section -->
+        <div id="reports" class="content-section hidden space-y-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-200">Patient Reports</h2>
+            <div class="bg-[#283857] p-6 rounded-2xl shadow-md space-y-6">
+                <!-- Patient Selection and Quick Actions -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <select id="patient-report-select" class="rounded-xl border border-gray-600 bg-gray-700 text-white p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <!-- Patient options rendered here by JS -->
+                    </select>
+                    <div class="flex gap-2">
+                        <button class="bg-gray-700 text-white px-4 py-2 rounded-xl text-sm font-medium">Download Report</button>
+                        <button class="bg-gray-700 text-white px-4 py-2 rounded-xl text-sm font-medium">Message Patient</button>
+                    </div>
+                </div>
+                <!-- Patient Overview Card -->
+                <div id="patient-overview-card" class="bg-[#222E4A] p-4 rounded-xl flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <div class="flex-grow">
+                        <p class="font-bold text-lg text-white">John Doe</p>
+                        <p class="text-sm text-gray-400">Age: 62 | ID: #JD1001</p>
+                        <p class="mt-2 text-sm">Primary Diagnoses: <span class="font-semibold text-gray-200">Type 2 Diabetes, Hypertension</span></p>
+                        <p class="text-sm">Risk Level: <span class="font-semibold text-red-600">High</span></p>
+                    </div>
+                </div>
+                <!-- Report Tabs -->
+                <div class="border-b border-gray-700">
+                    <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+                        <button class="report-tab px-1 py-4 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500 transition-colors duration-200" data-tab="vitals">Vitals & Trends</button>
+                        <button class="report-tab px-1 py-4 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500 transition-colors duration-200" data-tab="labs">Lab Results</button>
+                        <button class="report-tab px-1 py-4 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500 transition-colors duration-200" data-tab="medications">Medications</button>
+                        <button class="report-tab px-1 py-4 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500 transition-colors duration-200" data-tab="history">Visit History</button>
+                    </nav>
+                </div>
+                <!-- Report Content -->
+                <div id="report-content" class="space-y-6">
+                    <!-- Tab content rendered here by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics & Insights Section -->
+        <div id="analytics" class="content-section hidden space-y-8">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-200">Analytics & Insights</h2>
+            <div class="bg-[#283857] p-6 rounded-2xl shadow-md">
+                <h3 class="text-xl font-semibold mb-4 text-gray-200">Key Metrics</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-[#222E4A] p-4 rounded-xl">
+                        <p class="text-sm text-gray-400">Avg. Blood Pressure</p>
+                        <p class="text-2xl font-bold text-white">128/82</p>
+                    </div>
+                    <div class="bg-[#222E4A] p-4 rounded-xl">
+                        <p class="text-sm text-gray-400">Avg. HbA1c (last 3mo)</p>
+                        <p class="text-2xl font-bold text-white">7.2%</p>
+                    </div>
+                    <div class="bg-[#222E4A] p-4 rounded-xl">
+                        <p class="text-sm text-gray-400">Medication Adherence</p>
+                        <p class="text-2xl font-bold text-white">88%</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#283857] p-6 rounded-2xl shadow-md space-y-6">
+                <h3 class="text-xl font-semibold mb-4 text-gray-200">Population Health Charts</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-[#222E4A] p-4 rounded-xl aspect-video flex items-center justify-center text-gray-400">
+                        Pie Chart: Conditions by Type
+                    </div>
+                    <div class="bg-[#222E4A] p-4 rounded-xl aspect-video flex items-center justify-center text-gray-400">
+                        Line Graph: Critical Alerts Trend
+                    </div>
+                </div>
+                <div class="flex justify-end mt-6">
+                    <button class="bg-[#007BFF] text-white px-6 py-3 rounded-xl font-medium shadow-sm transition-transform transform hover:scale-105 hover:bg-blue-600">
+                        Download Insights
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Other Placeholder Sections (hidden by default) -->
+        <div id="settings" class="content-section hidden">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-200">Settings / Profile</h2>
+            <p>Manage your profile, availability, and notification preferences here.</p>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebarItems = document.querySelectorAll('.sidebar-item');
+            const contentSections = document.querySelectorAll('.content-section');
+            const mainTitle = document.getElementById('main-title');
+
+            // Initial state: set Dashboard as active
+            const dashboardButton = document.querySelector('.sidebar-item[data-section="dashboard"]');
+            dashboardButton.classList.add('bg-[#283857]', 'text-white');
+
+            // Mock Data for the new sections
+            const mockPatients = [
+                { id: 1, name: "Maria Rodriguez", age: 45, condition: "Hypertension", lastVisit: "2024-05-10", status: "Active" },
+                { id: 2, name: "David Chen", age: 62, condition: "Diabetes", lastVisit: "2024-04-22", status: "Active" },
+                { id: 3, name: "Jane Smith", age: 34, condition: "Seasonal Allergies", lastVisit: "2024-06-01", status: "Active" },
+                { id: 4, name: "Robert Williams", age: 78, condition: "Osteoarthritis", lastVisit: "2023-11-15", status: "Active" },
+                { id: 5, name: "Susan Miller", age: 55, condition: "Discharged", lastVisit: "2024-03-05", status: "Discharged" }
+            ];
+
+            const mockAppointments = [
+                { id: 1, name: "John Doe", time: "10:00 AM", reason: "Follow-up", status: "Confirmed" },
+                { id: 2, name: "Lisa White", time: "11:30 AM", reason: "Annual Check-up", status: "Confirmed" },
+                { id: 3, name: "Michael Brown", time: "1:00 PM", reason: "Review lab results", status: "Pending" },
+            ];
+
+            const mockAlerts = [
+                { id: 1, patient: "Maria Rodriguez", message: "Abnormal Blood Glucose reading (220 mg/dL)", priority: "High" },
+                { id: 2, patient: "David Chen", message: "Missed medication (Insulin)", priority: "High" },
+                { id: 3, patient: "Susan Miller", message: "Low blood pressure reading (90/60 mmHg)", priority: "Medium" },
+                { id: 4, patient: "Robert Williams", message: "Reminder for upcoming physical therapy session", priority: "Low" },
+                { id: 5, patient: "Jane Smith", message: "Lab results available for review (Thyroid panel)", priority: "Medium" },
+            ];
+            
+            const mockMessages = [
+                { id: 1, patient: "Peter Jones", preview: "Hi Doctor, I have a question about my medication...", timestamp: "2:30 PM", unread: true, thread: [
+                    { sender: "patient", text: "Hi Doctor, I have a question about my medication." },
+                    { sender: "doctor", text: "Hello Peter. What's your question? Please be as specific as possible so I can help you better." },
+                    { sender: "patient", text: "I'm experiencing some nausea after taking the new prescription." }
+                ]},
+                { id: 2, patient: "Susan Miller", preview: "Can you please send a refill prescription...", timestamp: "1:15 PM", unread: false, thread: [
+                    { sender: "patient", text: "Can you please send a refill prescription to my pharmacy?" },
+                    { sender: "doctor", text: "I've sent it over. It should be ready for pickup shortly." },
+                    { sender: "patient", text: "Thank you so much!" }
+                ]},
+                { id: 3, patient: "David Chen", preview: "My blood pressure is still high...", timestamp: "Yesterday", unread: true, thread: [
+                    { sender: "patient", text: "My blood pressure is still high. What should I do?" }
+                ]},
+            ];
+
+            const mockReports = {
+                'John Doe': {
+                    age: 62,
+                    id: '#JD1001',
+                    diagnoses: ["Type 2 Diabetes", "Hypertension"],
+                    risk: "High",
+                    vitals: {
+                        bp: "145/95 mmHg",
+                        glucose: "180 mg/dL",
+                        weight: "205 lbs",
+                    },
+                    labs: [
+                        { test: "HbA1c", result: "7.8%", normalRange: "Below 5.7%" },
+                        { test: "Cholesterol", result: "220 mg/dL", normalRange: "Below 200 mg/dL" },
+                    ],
+                    medications: [
+                        { name: "Metformin", dosage: "500 mg, twice daily" },
+                        { name: "Lisinopril", dosage: "10 mg, once daily" },
+                    ],
+                    history: [
+                        { date: "2024-04-22", diagnosis: "Routine Check-up" },
+                        { date: "2023-10-15", diagnosis: "Annual Physical" },
+                    ]
+                },
+                'Maria Rodriguez': {
+                    age: 45,
+                    id: '#MR1002',
+                    diagnoses: ["Seasonal Allergies"],
+                    risk: "Low",
+                    vitals: {
+                        bp: "120/80 mmHg",
+                        glucose: "95 mg/dL",
+                        weight: "140 lbs",
+                    },
+                    labs: [
+                        { test: "CBC", result: "Normal" },
+                    ],
+                    medications: [
+                        { name: "Loratadine", dosage: "10 mg, once daily" },
+                    ],
+                    history: [
+                        { date: "2024-05-10", diagnosis: "Allergy Consultation" },
+                    ]
+                }
+            };
+            
+            // Functions to render dynamic content
+            const renderPatients = (patients) => {
+                const patientListContainer = document.getElementById('patient-list');
+                patientListContainer.innerHTML = '';
+                patients.forEach(patient => {
+                    const row = document.createElement('tr');
+                    row.className = "hover:bg-[#222E4A] transition-colors duration-150";
+                    row.innerHTML = `
+                        <td class="px-6 py-4 whitespace-nowrap"><p class="font-medium text-white">${patient.name}</p></td>
+                        <td class="px-6 py-4 whitespace-nowrap"><p class="text-gray-400">${patient.age}</p></td>
+                        <td class="px-6 py-4 whitespace-nowrap"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-700 text-white">${patient.condition}</span></td>
+                        <td class="px-6 py-4 whitespace-nowrap"><p class="text-gray-400">${patient.lastVisit}</p></td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${patient.status === 'Active' ? 'bg-green-700 text-white' : 'bg-gray-700 text-white'}">
+                                ${patient.status}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
+                            <button class="text-[#87CEEB] hover:text-[#007BFF]">View Profile</button>
+                            <button class="text-[#87CEEB] hover:text-[#007BFF]">Message</button>
+                        </td>
+                    `;
+                    patientListContainer.appendChild(row);
+                });
+            };
+
+            const renderAppointments = () => {
+                const nextAppointmentContainer = document.getElementById('next-appointment-card');
+                const todayScheduleContainer = document.getElementById('todays-schedule-list');
+                
+                // Next Appointment
+                const nextAppt = mockAppointments[0];
+                if (nextAppt) {
+                    nextAppointmentContainer.innerHTML = `
+                        <div class="bg-[#283857] p-6 rounded-2xl shadow-md border-l-4 border-[#007BFF]">
+                            <p class="text-sm text-gray-400 font-semibold">Next Up: ${nextAppt.time}</p>
+                            <p class="text-lg font-bold text-white">${nextAppt.name}</p>
+                            <p class="text-sm text-gray-400 mt-1">${nextAppt.reason}</p>
+                        </div>
+                    `;
+                }
+
+                // Today's Schedule
+                todayScheduleContainer.innerHTML = '';
+                mockAppointments.forEach(appt => {
+                    let statusColor;
+                    if (appt.status === 'Confirmed') statusColor = 'bg-green-700 text-white';
+                    if (appt.status === 'Pending') statusColor = 'bg-yellow-700 text-white';
+                    if (appt.status === 'Cancelled') statusColor = 'bg-red-700 text-white';
+
+                    todayScheduleContainer.innerHTML += `
+                        <div class="bg-[#222E4A] p-4 rounded-xl mb-2 flex justify-between items-center">
+                            <div>
+                                <p class="font-medium text-white">${appt.time} - ${appt.name}</p>
+                                <p class="text-sm text-gray-400">${appt.reason}</p>
+                            </div>
+                            <span class="px-2 py-1 text-xs font-semibold rounded-full ${statusColor}">${appt.status}</span>
+                        </div>
+                    `;
+                });
+            };
+
+            const renderAlerts = (alerts) => {
+                const criticalCount = alerts.filter(a => a.priority === 'High').length;
+                document.getElementById('critical-alert-count').textContent = criticalCount;
+                
+                const alertListContainer = document.getElementById('alert-list');
+                alertListContainer.innerHTML = '';
+
+                alerts.forEach(alert => {
+                    let priorityColor;
+                    if (alert.priority === 'High') priorityColor = 'bg-red-700 text-white';
+                    if (alert.priority === 'Medium') priorityColor = 'bg-orange-700 text-white';
+                    if (alert.priority === 'Low') priorityColor = 'bg-blue-700 text-white';
+
+                    alertListContainer.innerHTML += `
+                        <li class="py-3 flex items-center justify-between">
+                            <div>
+                                <p class="font-medium text-gray-200">${alert.patient}</p>
+                                <p class="text-sm text-gray-400">${alert.message}</p>
+                            </div>
+                            <span class="px-2 py-1 text-xs font-semibold rounded-full ${priorityColor}">${alert.priority}</span>
+                        </li>
+                    `;
+                });
+            };
+
+            const renderMessages = () => {
+                const conversationsList = document.getElementById('conversations-list');
+                conversationsList.innerHTML = '';
+                mockMessages.forEach(msg => {
+                    conversationsList.innerHTML += `
+                        <div class="p-3 rounded-xl cursor-pointer hover:bg-[#222E4A] transition-colors duration-200" data-patient="${msg.id}">
+                            <div class="flex items-center justify-between">
+                                <p class="font-semibold text-gray-200">${msg.patient}</p>
+                                ${msg.unread ? '<span class="w-2 h-2 bg-blue-500 rounded-full"></span>' : ''}
+                            </div>
+                            <p class="text-sm text-gray-400 truncate">${msg.preview}</p>
+                            <p class="text-xs text-gray-500 mt-1">${msg.timestamp}</p>
+                        </div>
+                    `;
+                });
+                // Attach click handlers to conversation items
+                document.querySelectorAll('#conversations-list > div').forEach(item => {
+                    item.addEventListener('click', () => {
+                        const patientId = item.dataset.patient;
+                        const selectedChat = mockMessages.find(m => m.id == patientId);
+                        renderChat(selectedChat);
+                    });
+                });
+            };
+
+            const renderChat = (chat) => {
+                const chatHeader = document.getElementById('chat-patient-name');
+                const chatHistory = document.getElementById('chat-history');
+
+                chatHeader.textContent = chat.patient;
+                chatHistory.innerHTML = '';
+
+                chat.thread.forEach(msg => {
+                    const alignment = msg.sender === 'doctor' ? 'justify-end' : 'justify-start';
+                    const bubbleColor = msg.sender === 'doctor' ? 'bg-[#007BFF] text-white' : 'bg-gray-700 text-white';
+                    chatHistory.innerHTML += `
+                        <div class="flex ${alignment}">
+                            <div class="max-w-xs px-4 py-2 rounded-xl shadow-sm ${bubbleColor}">
+                                ${msg.text}
+                            </div>
+                        </div>
+                    `;
+                });
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+            };
+
+            const renderPatientReports = () => {
+                const patientSelect = document.getElementById('patient-report-select');
+                patientSelect.innerHTML = '';
+                Object.keys(mockReports).forEach(patientName => {
+                    const option = document.createElement('option');
+                    option.value = patientName;
+                    option.textContent = patientName;
+                    patientSelect.appendChild(option);
+                });
+                
+                // Initial render for the first patient
+                if (Object.keys(mockReports).length > 0) {
+                    renderReportContent(Object.keys(mockReports)[0]);
+                }
+
+                patientSelect.addEventListener('change', (e) => {
+                    renderReportContent(e.target.value);
+                });
+            };
+
+            const renderReportContent = (patientName) => {
+                const patientData = mockReports[patientName];
+                const overviewCard = document.getElementById('patient-overview-card');
+                const reportContent = document.getElementById('report-content');
+
+                overviewCard.innerHTML = `
+                    <div class="flex-grow">
+                        <p class="font-bold text-lg text-white">${patientName}</p>
+                        <p class="text-sm text-gray-400">Age: ${patientData.age} | ID: ${patientData.id}</p>
+                        <p class="mt-2 text-sm">Primary Diagnoses: <span class="font-semibold text-gray-200">${patientData.diagnoses.join(', ')}</span></p>
+                        <p class="text-sm">Risk Level: <span class="font-semibold text-red-600">High</span></p>
+                    </div>
+                `;
+
+                // Set up tab click listeners
+                document.querySelectorAll('.report-tab').forEach(tab => {
+                    tab.classList.remove('border-blue-500', 'text-blue-600');
+                    tab.classList.add('border-transparent', 'text-gray-400');
+                    tab.addEventListener('click', (e) => {
+                        document.querySelectorAll('.report-tab').forEach(t => t.classList.remove('border-[#007BFF]', 'text-[#87CEEB]'));
+                        e.target.classList.add('border-[#007BFF]', 'text-[#87CEEB]');
+                        renderTabContent(patientData, e.target.dataset.tab);
+                    });
+                });
+
+                // Default to Vitals tab
+                document.querySelector('.report-tab[data-tab="vitals"]').click();
+            };
+
+            const renderTabContent = (patientData, tab) => {
+                const contentContainer = document.getElementById('report-content');
+                contentContainer.innerHTML = '';
+                if (tab === 'vitals') {
+                    contentContainer.innerHTML = `
+                        <h3 class="text-xl font-semibold text-gray-200">Vitals & Trends</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-[#222E4A] p-4 rounded-xl">
+                                <p class="text-sm text-gray-400">Blood Pressure</p>
+                                <p class="font-bold text-lg text-white">${patientData.vitals.bp}</p>
+                            </div>
+                            <div class="bg-[#222E4A] p-4 rounded-xl">
+                                <p class="text-sm text-gray-400">Blood Glucose</p>
+                                <p class="font-bold text-lg text-white">${patientData.vitals.glucose}</p>
+                            </div>
+                            <div class="bg-[#222E4A] p-4 rounded-xl">
+                                <p class="text-sm text-gray-400">Weight</p>
+                                <p class="font-bold text-lg text-white">${patientData.vitals.weight}</p>
+                            </div>
+                        </div>
+                        <div class="aspect-video bg-[#222E4A] rounded-xl flex items-center justify-center text-gray-400 mt-4">
+                            Graph Placeholder for Vitals
+                        </div>
+                    `;
+                } else if (tab === 'labs') {
+                    contentContainer.innerHTML = <h3 class="text-xl font-semibold text-gray-200">Lab Results</h3>;
+                    patientData.labs.forEach(lab => {
+                        contentContainer.innerHTML += `
+                            <div class="bg-[#222E4A] p-4 rounded-xl mb-2">
+                                <p class="font-medium text-white">${lab.test}: <span class="font-bold">${lab.result}</span></p>
+                                <p class="text-sm text-gray-400">Normal Range: ${lab.normalRange || 'N/A'}</p>
+                            </div>
+                        `;
+                    });
+                } else if (tab === 'medications') {
+                    contentContainer.innerHTML = <h3 class="text-xl font-semibold text-gray-200">Medications List</h3>;
+                    patientData.medications.forEach(med => {
+                        contentContainer.innerHTML += `
+                            <div class="bg-[#222E4A] p-4 rounded-xl mb-2">
+                                <p class="font-medium text-white">${med.name}</p>
+                                <p class="text-sm text-gray-400">${med.dosage}</p>
+                            </div>
+                        `;
+                    });
+                } else if (tab === 'history') {
+                    contentContainer.innerHTML = <h3 class="text-xl font-semibold text-gray-200">Visit History</h3>;
+                    patientData.history.forEach(visit => {
+                        contentContainer.innerHTML += `
+                            <div class="bg-[#222E4A] p-4 rounded-xl mb-2">
+                                <p class="font-medium text-white">${visit.date}</p>
+                                <p class="text-sm text-gray-400">${visit.diagnosis}</p>
+                            </div>
+                        `;
+                    });
+                }
+            };
+            
+
+            // Main section display logic
+            const showSection = (sectionId) => {
+                contentSections.forEach(section => {
+                    section.classList.add('hidden');
+                });
+                const targetSection = document.getElementById(sectionId);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                }
+                const titleText = sectionId.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+                mainTitle.textContent = titleText.replace('My Patients', 'My Patients');
+
+                // Call rendering functions for new sections
+                if (sectionId === 'my-patients') {
+                    renderPatients(mockPatients);
+                } else if (sectionId === 'appointments') {
+                    renderAppointments();
+                } else if (sectionId === 'alerts') {
+                    renderAlerts(mockAlerts);
+                } else if (sectionId === 'messages') {
+                    renderMessages();
+                } else if (sectionId === 'reports') {
+                    renderPatientReports();
+                }
+            };
+
+            // Event listeners
+            sidebarItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const section = item.dataset.section;
+                    showSection(section);
+                    sidebarItems.forEach(i => i.classList.remove('bg-[#283857]', 'text-white'));
+                    item.classList.add('bg-[#283857]', 'text-white');
+                });
+            });
+
+            // Filtering and searching logic for My Patients section
+            const patientSearchInput = document.getElementById('patient-search');
+            const patientFilterSelect = document.getElementById('patient-filter');
+            
+            const filterAndSearchPatients = () => {
+                const searchTerm = patientSearchInput.value.toLowerCase();
+                const filterValue = patientFilterSelect.value;
+                
+                const filteredPatients = mockPatients.filter(patient => {
+                    const nameMatch = patient.name.toLowerCase().includes(searchTerm);
+                    const filterMatch = (filterValue === 'all' || patient.condition.toLowerCase() === filterValue.toLowerCase() || patient.status.toLowerCase() === filterValue.toLowerCase());
+                    return nameMatch && filterMatch;
+                });
+                renderPatients(filteredPatients);
+            };
+
+            if (patientSearchInput) patientSearchInput.addEventListener('input', filterAndSearchPatients);
+            if (patientFilterSelect) patientFilterSelect.addEventListener('change', filterAndSearchPatients);
+            
+            // Filtering logic for Alerts section
+            const alertFilterButtons = document.querySelectorAll('.alert-filter');
+            alertFilterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const filterValue = button.dataset.filter;
+                    const filteredAlerts = filterValue === 'all' ? mockAlerts : mockAlerts.filter(a => a.priority === filterValue);
+                    renderAlerts(filteredAlerts);
+                    alertFilterButtons.forEach(btn => btn.classList.remove('bg-gray-700', 'text-white'));
+                    button.classList.add('bg-gray-700', 'text-white');
+                });
+            });
+            
+            // Initial render of alerts
+            renderAlerts(mockAlerts);
+        });
+    </script>
+
+</body>
+</html>
